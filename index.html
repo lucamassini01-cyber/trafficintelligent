@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="/css/index-46715836c1cf800760efdfc71792eaf49b3c1dd6c318dd8f00dc8ecffafcf07a.css" />
+
+
+
+
+
+</head>
+<body><!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Traffic AI Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  body { font-family: 'Segoe UI', Roboto, Arial, sans-serif; margin:0; background:#f4f6f8; }
+  header { background:#004080; color:white; text-align:center; padding:30px 20px; }
+  header h1 { font-size:42px; margin:0; }
+  header h2 { font-size:24px; font-weight:400; margin:5px 0 0 0; color:#66b2ff; }
+  nav { display:flex; justify-content:center; flex-wrap:wrap; background:#007bff; }
+  nav button { margin:5px; padding:10px 20px; border:none; border-radius:5px; color:white; font-weight:bold; cursor:pointer; background:#007bff; }
+  nav button.active { background:#0056b3; }
+  .tab-content { display:none; padding:20px; max-width:1000px; margin:0 auto; }
+  .kpi-container { display:flex; flex-wrap:wrap; justify-content:space-between; margin-bottom:20px; }
+  .kpi-box { background:white; padding:20px; border-radius:10px; flex:1 1 22%; margin:10px 0; text-align:center; box-shadow:0 2px 5px rgba(0,0,0,0.1); }
+  .kpi-box h4 { margin:0 0 10px 0; font-size:18px; color:#333; }
+  .kpi-box p { font-size:24px; font-weight:bold; margin:0; }
+  .suggestion-box { background:#ffebcc; padding:15px; border-radius:8px; width:48%; margin-bottom:10px; box-shadow:0 2px 5px rgba(0,0,0,0.1); display:inline-block; vertical-align:top; }
+  .map-box { background:white; border-radius:10px; height:400px; display:flex; justify-content:center; align-items:center; box-shadow:0 2px 5px rgba(0,0,0,0.1); margin-bottom:20px; }
+</style>
+</head>
+<body>
+
+<!-- Header professionale -->
+<header>
+  <h1>Traffic AI</h1>
+  <h2>La Tua Autostrada Sempre Fluida</h2>
+</header>
+
+<!-- Navigazione Tab -->
+<nav>
+  <button class="tab-btn" onclick="showTab('dashboard')">Dashboard</button>
+  <button class="tab-btn" onclick="showTab('mappa')">Mappa Traffico</button>
+  <button class="tab-btn" onclick="showTab('previsioni')">Previsioni AI</button>
+  <button class="tab-btn" onclick="showTab('operativi')">Suggerimenti Operativi</button>
+  <button class="tab-btn" onclick="showTab('storiche')">Analisi Storiche</button>
+</nav>
+
+<!-- TAB Dashboard -->
+<div id="dashboard" class="tab-content">
+  <h3>Dashboard Principale</h3>
+  <div class="kpi-container">
+    <div class="kpi-box"><h4>Veicoli Attuali</h4><p>1200</p></div>
+    <div class="kpi-box"><h4>Incidenti</h4><p>3</p></div>
+    <div class="kpi-box"><h4>Congestione</h4><p>Moderata</p></div>
+    <div class="kpi-box"><h4>Alert Predittivi</h4><p>5</p></div>
+  </div>
+</div>
+
+<!-- TAB Mappa -->
+<div id="mappa" class="tab-content">
+  <h3>Mappa Traffico</h3>
+  <div class="map-box">
+    <p style="color:gray;">[Mappa interattiva simulata – sostituibile con Google Maps o Mapbox iframe]</p>
+  </div>
+</div>
+
+<!-- TAB Previsioni -->
+<div id="previsioni" class="tab-content">
+  <h3>Previsioni AI (15-30 minuti)</h3>
+  <canvas id="chartPrevisioni" width="900" height="200"></canvas>
+</div>
+
+<!-- TAB Suggerimenti Operativi -->
+<div id="operativi" class="tab-content">
+  <h3>Suggerimenti Operativi</h3>
+  <div class="suggestion-box">
+    <h4>Deviazione Consigliata</h4>
+    <p>Chiusura corsia 2, traffico deviato verso uscita A12.</p>
+  </div>
+  <div class="suggestion-box">
+    <h4>Messaggi agli utenti</h4>
+    <p>Traffico intenso tra km 20-25. Percorsi alternativi consigliati.</p>
+  </div>
+  <div class="suggestion-box">
+    <h4>Chiusura Temporanea</h4>
+    <p>Manutenzione programmata corsia 3 dalle 14:00 alle 16:00.</p>
+  </div>
+  <div class="suggestion-box">
+    <h4>Alert Meteo</h4>
+    <p>Pioggia intensa in uscita nord. Ridurre velocità consigliata.</p>
+  </div>
+</div>
+
+<!-- TAB Analisi Storiche -->
+<div id="storiche" class="tab-content">
+  <h3>Analisi Storiche Settimanali</h3>
+  <canvas id="chartStorico" width="900" height="200"></canvas>
+</div>
+
+<script>
+  // Funzione per navigazione tab
+  function showTab(tabId) {
+    document.querySelectorAll('.tab-content').forEach(c=>c.style.display='none');
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.getElementById(tabId).style.display='block';
+    document.querySelector('[onclick="showTab(\''+tabId+'\')"]').classList.add('active');
+  }
+  showTab('dashboard'); // tab default
+
+  // Chart Previsioni AI
+  new Chart(document.getElementById('chartPrevisioni').getContext('2d'), {
+    type:'line',
+    data:{
+      labels:['0','5','10','15','20','25','30 min'],
+      datasets:[{
+        label:'Flusso veicoli',
+        data:[1200,1300,1250,1400,1500,1600,1550],
+        borderColor:'rgb(75,192,192)',
+        tension:0.4,
+        fill:false
+      }]
+    },
+    options:{responsive:true, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:false}}}
+  });
+
+  // Chart Analisi Storiche
+  new Chart(document.getElementById('chartStorico').getContext('2d'), {
+    type:'bar',
+    data:{
+      labels:['Lun','Mar','Mer','Gio','Ven','Sab','Dom'],
+      datasets:[{
+        label:'Congestione Media',
+        data:[2,3,3,2,4,5,3],
+        backgroundColor:'rgba(255,99,132,0.6)'
+      }]
+    },
+    options:{responsive:true, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true}}}
+  });
+</script>
+
+</body>
+</html>
+</body>
+</html>
